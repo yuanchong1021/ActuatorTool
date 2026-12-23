@@ -1,0 +1,794 @@
+###############################################################################
+#
+# IAR ELF Linker V9.32.1.338/W64 for ARM                  17/Dec/2026  17:49:30
+# Copyright 2007-2022 IAR Systems AB.
+#
+#    Output file  =
+#        D:\project\YTM32B1LE15H0MFMR\ActuatorTool\EWARM\FLASH\Exe\ActuatorTool.out
+#    Map file     =
+#        D:\project\YTM32B1LE15H0MFMR\ActuatorTool\EWARM\FLASH\List\ActuatorTool.map
+#    Command line =
+#        -f
+#        D:\project\YTM32B1LE15H0MFMR\ActuatorTool\EWARM\FLASH\Exe\ActuatorTool.out.rsp
+#        (D:\project\YTM32B1LE15H0MFMR\ActuatorTool\EWARM\FLASH\Obj\board\clock_config.o
+#        D:\project\YTM32B1LE15H0MFMR\ActuatorTool\EWARM\FLASH\Obj\platform\drivers\src\clock\YTM32B1Lx\clock_YTM32B1Lx.o
+#        D:\project\YTM32B1LE15H0MFMR\ActuatorTool\EWARM\FLASH\Obj\board\interrupt_config.o
+#        D:\project\YTM32B1LE15H0MFMR\ActuatorTool\EWARM\FLASH\Obj\platform\drivers\src\interrupt\interrupt_manager.o
+#        D:\project\YTM32B1LE15H0MFMR\ActuatorTool\EWARM\FLASH\Obj\board\lptmr_config.o
+#        D:\project\YTM32B1LE15H0MFMR\ActuatorTool\EWARM\FLASH\Obj\platform\drivers\src\lptmr\lptmr_driver.o
+#        D:\project\YTM32B1LE15H0MFMR\ActuatorTool\EWARM\FLASH\Obj\platform\drivers\src\lptmr\lptmr_hw_access.o
+#        D:\project\YTM32B1LE15H0MFMR\ActuatorTool\EWARM\FLASH\Obj\app\main.o
+#        D:\project\YTM32B1LE15H0MFMR\ActuatorTool\EWARM\FLASH\Obj\rtos\osif\osif_baremetal.o
+#        D:\project\YTM32B1LE15H0MFMR\ActuatorTool\EWARM\FLASH\Obj\board\pin_mux.o
+#        D:\project\YTM32B1LE15H0MFMR\ActuatorTool\EWARM\FLASH\Obj\platform\drivers\src\pins\pins_driver.o
+#        D:\project\YTM32B1LE15H0MFMR\ActuatorTool\EWARM\FLASH\Obj\platform\drivers\src\pins\pins_port_hw_access.o
+#        D:\project\YTM32B1LE15H0MFMR\ActuatorTool\EWARM\FLASH\Obj\board\RamInit0.o
+#        D:\project\YTM32B1LE15H0MFMR\ActuatorTool\EWARM\FLASH\Obj\board\RamInit1.o
+#        D:\project\YTM32B1LE15H0MFMR\ActuatorTool\EWARM\FLASH\Obj\board\RamInit2.o
+#        D:\project\YTM32B1LE15H0MFMR\ActuatorTool\EWARM\FLASH\Obj\board\startup.o
+#        D:\project\YTM32B1LE15H0MFMR\ActuatorTool\EWARM\FLASH\Obj\platform\devices\YTM32B1LE1\startup\system_YTM32B1LE1.o
+#        D:\project\YTM32B1LE15H0MFMR\ActuatorTool\EWARM\FLASH\Obj\board\vector.o
+#        D:\project\YTM32B1LE15H0MFMR\ActuatorTool\EWARM\FLASH\Obj\board\vector_table_copy.o
+#        --no_out_extension -o
+#        D:\project\YTM32B1LE15H0MFMR\ActuatorTool\EWARM\FLASH\Exe\ActuatorTool.out
+#        --map
+#        D:\project\YTM32B1LE15H0MFMR\ActuatorTool\EWARM\FLASH\List\ActuatorTool.map
+#        --config
+#        D:\project\YTM32B1LE15H0MFMR\ActuatorTool\EWARM/../board/yt_linker.icf
+#        --semihosting --entry Reset_Handler --vfe --text_out locale
+#        --cpu=Cortex-M0+ --fpu=None)
+#
+###############################################################################
+
+*******************************************************************************
+*** RUNTIME MODEL ATTRIBUTES
+***
+
+__CPP_Runtime   = 1
+__SystemLibrary = DLib
+__dlib_version  = 6
+
+
+*******************************************************************************
+*** HEAP SELECTION
+***
+
+The basic heap was selected because --advanced_heap
+was not specified and the application did not appear to
+be primarily optimized for speed.
+
+
+*******************************************************************************
+*** PLACEMENT SUMMARY
+***
+
+define block isr_vector { section .isr_vector };
+define block IVT_block
+   with fixed order, alignment = 8 {
+      section IVT_start_section, section isr_vector_region_start_section,
+      block isr_vector, section isr_vector_region_end_section,
+      section IVT_end_section };
+"IVT_IVT":
+       place in [from 0x0 to 0xbf] { block IVT_block };
+define block i { section i* };
+define block rodata { section .rodata* };
+define block text { section .text* };
+define block TEXT_block
+   with fixed order, alignment = 8 {
+      section TEXT_start_section, section i_region_start_section, block i,
+      section i_region_end_section, section rodata_region_start_section,
+      block rodata, section rodata_region_end_section,
+      section text_region_start_section, block text,
+      section text_region_end_section, section TEXT_end_section };
+"TEXT_TEXT":
+       place in [from 0xc0 to 0x1'ffff] { block TEXT_block };
+define block ARM.exidx { section .ARM.exidx* };
+define block ARM_block
+   with fixed order, alignment = 8 {
+      section ARM_start_section, section ARM.exidx_region_start_section,
+      block ARM.exidx, section ARM.exidx_region_end_section,
+      section ARM_end_section };
+"TEXT_ARM":
+       place in [from 0xc0 to 0x1'ffff] { block ARM_block };
+define block code_ram_rom with alignment = 4 { section .code_ram_init };
+define block CODE_RAM_rom_block
+   with fixed order, alignment = 4 {
+      section CODE_RAM_rom_start_section, block code_ram_rom,
+      section CODE_RAM_rom_end_section };
+"TEXT_CODE_RAM_rom":
+       place in [from 0xc0 to 0x1'ffff] { block CODE_RAM_rom_block };
+define block data_rom with end alignment = 4 { section .data*_init };
+define block DATA_RAM_rom_block
+   with fixed order, alignment = 4, end alignment = 4 {
+      section DATA_RAM_rom_start_section, block data_rom,
+      section DATA_RAM_rom_end_section };
+"TEXT_DATA_RAM_rom":
+       place in [from 0xc0 to 0x1'ffff] { block DATA_RAM_rom_block };
+define block IVT_RAM_empty_block with size = 192 { };
+define block IVT_RAM_block
+   with fixed order, maximum size = 192, alignment = 1K {
+      section IVT_RAM_start_section, section IVT_RAM_region_start_section,
+      block IVT_RAM_empty_block, section IVT_RAM_region_end_section,
+      section IVT_RAM_end_section };
+"IVT_RAM_IVT_RAM":
+       place in [from 0x2000'0000 to 0x2000'00bf] { block IVT_RAM_block };
+define block STACK_empty_block with size = 1K { };
+define block STACK_block
+   with fixed order, maximum size = 1K, alignment = 4 {
+      section STACK_start_section, section STACK_region_start_section,
+      block STACK_empty_block, section STACK_region_end_section,
+      section STACK_end_section };
+"STACK_STACK":
+       place in [from 0x2000'3c00 to 0x2000'3fff] { block STACK_block };
+define block bss { section .bss* };
+define block BSS_block
+   with fixed order, alignment = 4 {
+      section BSS_start_section, section bss_region_start_section, block bss,
+      section bss_region_end_section, section BSS_end_section };
+"RAM_BSS":
+       place in [from 0x2000'00c0 to 0x2000'3bff] { block BSS_block };
+define block code_ram with alignment = 4 { section .code_ram };
+define block CODE_RAM_block
+   with fixed order, alignment = 4 {
+      section CODE_RAM_start_section, section code_ram_region_start_section,
+      block code_ram, section code_ram_region_end_section,
+      section CODE_RAM_end_section };
+"RAM_CODE_RAM":
+       place in [from 0x2000'00c0 to 0x2000'3bff] { block CODE_RAM_block };
+define block data with end alignment = 4 { section .data* };
+define block DATA_RAM_block
+   with fixed order, alignment = 4, end alignment = 4 {
+      section DATA_RAM_start_section, section data_region_start_section,
+      block data, section data_region_end_section,
+      section DATA_RAM_end_section };
+"RAM_DATA_RAM":
+       place in [from 0x2000'00c0 to 0x2000'3bff] { block DATA_RAM_block };
+do not initialize {
+   section .isr_vector, section i*, section .rodata*, section .text*,
+   section .ARM.exidx*, section .code_ram, section .data*, section .bss* };
+initialize manually with packing = none {
+   section IVT_RAM_start_section, section IVT_RAM_end_section,
+   section IVT_RAM_region_start_section, section IVT_RAM_region_end_section,
+   section STACK_start_section, section STACK_end_section,
+   section STACK_region_start_section, section STACK_region_end_section,
+   section BSS_start_section, section BSS_end_section,
+   section bss_region_start_section, section bss_region_end_section,
+   section CODE_RAM_start_section, section CODE_RAM_end_section,
+   section code_ram_region_start_section, section code_ram_region_end_section,
+   section DATA_RAM_start_section, section DATA_RAM_end_section,
+   section data_region_start_section, section data_region_end_section,
+   section .code_ram, section .data* };
+keep { section .isr_vector };
+
+No sections matched the following patterns:
+
+  section .ARM.exidx*     in block ARM.exidx
+  section .code_ram       in block code_ram
+  section .code_ram_init  in block code_ram_rom
+
+
+  Section                 Kind         Address    Size  Object
+  -------                 ----         -------    ----  ------
+"IVT_IVT":                                        0xc0
+  IVT_block                                0x0    0xc0  <Block>
+    IVT_start_section     uninit           0x0     0x0  <internal module>
+    isr_vector_region_start_section
+                          uninit           0x0     0x0  <internal module>
+    isr_vector                             0x0    0xc0  <Block>
+      .isr_vector         ro code          0x0    0xc0  vector.o [2]
+    isr_vector_region_end_section
+                          uninit          0xc0     0x0  <internal module>
+    IVT_end_section       uninit          0xc0     0x0  <internal module>
+                                        - 0xc0    0xc0
+
+"TEXT_TEXT":                                    0x1ad0
+  TEXT_block                              0xc0  0x1ad0  <Block>
+    TEXT_start_section    uninit          0xc0     0x0  <internal module>
+    i_region_start_section
+                          uninit          0xc0     0x0  <internal module>
+    i_region_end_section  uninit          0xc0     0x0  <internal module>
+    rodata_region_start_section
+                          uninit          0xc0     0x0  <internal module>
+    rodata                                0xc0   0x1ac  <Block>
+      .rodata             const           0xc0    0x24  clock_config.o [2]
+      .rodata             const           0xe4     0xc  clock_config.o [2]
+      .rodata             const           0xf0    0x50  clock_YTM32B1Lx.o [4]
+      .rodata             const          0x140    0x10  lptmr_config.o [2]
+      .rodata             const          0x150     0x4  lptmr_driver.o [6]
+      .rodata             const          0x154     0x8  main.o [1]
+      .rodata             const          0x15c    0xe0  pin_mux.o [2]
+      .rodata             const          0x23c    0x20  RamInit1.o [2]
+      .rodata             const          0x25c     0xc  RamInit1.o [2]
+      .rodata             const          0x268     0x4  vector_table_copy.o [2]
+    rodata_region_end_section
+                          uninit         0x26c     0x0  <internal module>
+    text_region_start_section
+                          uninit         0x26c     0x0  <internal module>
+    text                                 0x26c  0x1924  <Block>
+      .text               ro code        0x26c   0x8a6  clock_YTM32B1Lx.o [4]
+      .text               ro code        0xb12    0xae  I32DivModFast.o [9]
+      .text               ro code        0xbc0    0xf4  interrupt_manager.o [5]
+      .text               ro code        0xcb4     0x2  IntDivZer.o [9]
+      .text               ro code        0xcb6     0x2  RamInit2.o [2]
+      .text               ro code        0xcb8   0x468  lptmr_driver.o [6]
+      .text               ro code       0x1120    0x32  I64Mul.o [9]
+      .text               ro code       0x1152    0x7c  I64DivMod.o [9]
+      .text               ro code       0x11d0    0x22  I64Shl.o [9]
+      .text               ro code       0x11f2    0x18  lptmr_hw_access.o [6]
+      .text               ro code       0x120c     0x2  I64DivZer.o [9]
+      .text               ro code       0x1210   0x344  main.o [1]
+      .text               ro code       0x1554    0x78  pins_driver.o [7]
+      .text               ro code       0x15cc    0x68  system_YTM32B1LE1.o [3]
+      .text               ro code       0x1634    0x1a  interrupt_config.o [2]
+      .text               ro code       0x1650   0x1d8  pins_port_hw_access.o [7]
+      .text               ro code       0x1828    0x18  osif_baremetal.o [8]
+      .text               ro code       0x1840    0x68  RamInit0.o [2]
+      .text               ro code       0x18a8   0x140  RamInit1.o [2]
+      .text               ro code       0x19e8    0x50  startup.o [2]
+      .text               ro code       0x1a38    0x48  vector_table_copy.o [2]
+      .text               ro code       0x1a80     0x8  vector_table_copy.o [2]
+      .text               ro code       0x1a88     0x8  vector_table_copy.o [2]
+      .text               ro code       0x1a90     0x8  vector_table_copy.o [2]
+      .text               ro code       0x1a98     0x8  vector_table_copy.o [2]
+      .text               ro code       0x1aa0     0x8  vector_table_copy.o [2]
+      .text               ro code       0x1aa8     0x8  vector_table_copy.o [2]
+      .text               ro code       0x1ab0     0x8  vector_table_copy.o [2]
+      .text               ro code       0x1ab8     0x8  vector_table_copy.o [2]
+      .text               ro code       0x1ac0     0x8  vector_table_copy.o [2]
+      .text               ro code       0x1ac8     0x8  vector_table_copy.o [2]
+      .text               ro code       0x1ad0     0x8  vector_table_copy.o [2]
+      .text               ro code       0x1ad8     0x8  vector_table_copy.o [2]
+      .text               ro code       0x1ae0     0x8  vector_table_copy.o [2]
+      .text               ro code       0x1ae8     0x8  vector_table_copy.o [2]
+      .text               ro code       0x1af0     0x8  vector_table_copy.o [2]
+      .text               ro code       0x1af8     0x8  vector_table_copy.o [2]
+      .text               ro code       0x1b00     0x8  vector_table_copy.o [2]
+      .text               ro code       0x1b08     0x8  vector_table_copy.o [2]
+      .text               ro code       0x1b10     0x8  vector_table_copy.o [2]
+      .text               ro code       0x1b18     0x8  vector_table_copy.o [2]
+      .text               ro code       0x1b20     0x8  vector_table_copy.o [2]
+      .text               ro code       0x1b28     0x8  vector_table_copy.o [2]
+      .text               ro code       0x1b30     0x8  vector_table_copy.o [2]
+      .text               ro code       0x1b38     0x8  vector_table_copy.o [2]
+      .text               ro code       0x1b40     0x8  vector_table_copy.o [2]
+      .text               ro code       0x1b48     0x8  vector_table_copy.o [2]
+      .text               ro code       0x1b50     0x8  vector_table_copy.o [2]
+      .text               ro code       0x1b58     0x8  vector_table_copy.o [2]
+      .text               ro code       0x1b60     0x8  vector_table_copy.o [2]
+      .text               ro code       0x1b68     0x8  vector_table_copy.o [2]
+      .text               ro code       0x1b70     0x8  vector_table_copy.o [2]
+      .text               ro code       0x1b78     0x8  vector_table_copy.o [2]
+      .text               ro code       0x1b80     0x8  vector_table_copy.o [2]
+      .text               ro code       0x1b88     0x8  vector_table_copy.o [2]
+    text_region_end_section
+                          uninit        0x1b90     0x0  <internal module>
+    TEXT_end_section      uninit        0x1b90     0x0  <internal module>
+                                      - 0x1b90  0x1ad0
+
+"TEXT_ARM":                                        0x0
+  ARM_block                             0x1b90     0x0  <Block>
+    ARM_start_section     uninit        0x1b90     0x0  <internal module>
+    ARM.exidx_region_start_section
+                          uninit        0x1b90     0x0  <internal module>
+    ARM.exidx_region_end_section
+                          uninit        0x1b90     0x0  <internal module>
+    ARM_end_section       uninit        0x1b90     0x0  <internal module>
+
+"TEXT_CODE_RAM_rom":                               0x0
+  CODE_RAM_rom_block                    0x1b90     0x0  <Block>
+    CODE_RAM_rom_start_section
+                          uninit        0x1b90     0x0  <internal module>
+    CODE_RAM_rom_end_section
+                          uninit        0x1b90     0x0  <internal module>
+
+"TEXT_DATA_RAM_rom":                              0x20
+  DATA_RAM_rom_block                    0x1b90    0x20  <Block>
+    DATA_RAM_rom_start_section
+                          uninit        0x1b90     0x0  <internal module>
+    data_rom                            0x1b90    0x20  <Block>
+      Initializer bytes   const         0x1b90    0x20  <for data-1>
+    DATA_RAM_rom_end_section
+                          uninit        0x1bb0     0x0  <internal module>
+                                      - 0x1bb0    0x20
+
+"IVT_RAM_IVT_RAM":                                0xc0
+  IVT_RAM_block                    0x2000'0000    0xc0  <Block>
+    IVT_RAM_start_section
+                          uninit   0x2000'0000     0x0  <internal module>
+    IVT_RAM_region_start_section
+                          uninit   0x2000'0000     0x0  <internal module>
+    IVT_RAM_empty_block            0x2000'0000    0xc0  <Block>
+      IVT_RAM_empty_block
+                          uninit   0x2000'0000    0xc0  <Block tail>
+    IVT_RAM_region_end_section
+                          uninit   0x2000'00c0     0x0  <internal module>
+    IVT_RAM_end_section   uninit   0x2000'00c0     0x0  <internal module>
+                                 - 0x2000'00c0    0xc0
+
+"RAM_BSS":                                        0x33
+  BSS_block                        0x2000'00c0    0x33  <Block>
+    BSS_start_section     uninit   0x2000'00c0     0x0  <internal module>
+    bss_region_start_section
+                          uninit   0x2000'00c0     0x0  <internal module>
+    bss                            0x2000'00c0    0x33  <Block>
+      .bss                uninit   0x2000'00c0     0x4  clock_config.o [2]
+      .bss                uninit   0x2000'00c4    0x10  clock_YTM32B1Lx.o [4]
+      .bss                uninit   0x2000'00d4     0x4  clock_YTM32B1Lx.o [4]
+      .bss                uninit   0x2000'00d8     0x4  interrupt_manager.o [5]
+      .bss                uninit   0x2000'00dc     0x4  interrupt_manager.o [5]
+      .bss                uninit   0x2000'00e0     0x4  lptmr_driver.o [6]
+      .bss                uninit   0x2000'00e4     0x4  main.o [1]
+      .bss                uninit   0x2000'00e8     0x4  main.o [1]
+      .bss                uninit   0x2000'00ec     0x4  osif_baremetal.o [8]
+      .bss                uninit   0x2000'00f0     0x1  main.o [1]
+      .bss                uninit   0x2000'00f1     0x1  main.o [1]
+      .bss                uninit   0x2000'00f2     0x1  main.o [1]
+    bss_region_end_section
+                          uninit   0x2000'00f3     0x0  <internal module>
+    BSS_end_section       uninit   0x2000'00f3     0x0  <internal module>
+                                 - 0x2000'00f3    0x33
+
+"RAM_CODE_RAM":                                    0x0
+  CODE_RAM_block                   0x2000'00f4     0x0  <Block>
+    CODE_RAM_start_section
+                          uninit   0x2000'00f4     0x0  <internal module>
+    code_ram_region_start_section
+                          uninit   0x2000'00f4     0x0  <internal module>
+    code_ram_region_end_section
+                          uninit   0x2000'00f4     0x0  <internal module>
+    CODE_RAM_end_section  uninit   0x2000'00f4     0x0  <internal module>
+
+"RAM_DATA_RAM":                                   0x20
+  DATA_RAM_block                   0x2000'00f4    0x20  <Block>
+    DATA_RAM_start_section
+                          uninit   0x2000'00f4     0x0  <internal module>
+    data_region_start_section
+                          uninit   0x2000'00f4     0x0  <internal module>
+    data                           0x2000'00f4    0x20  <Block>
+      data-1                       0x2000'00f4    0x20  <Init block>
+        .data             inited   0x2000'00f4     0x8  clock_config.o [2]
+        .data             inited   0x2000'00fc    0x10  clock_config.o [2]
+        .data             inited   0x2000'010c     0x4  clock_config.o [2]
+        .data             inited   0x2000'0110     0x4  system_YTM32B1LE1.o [3]
+    data_region_end_section
+                          uninit   0x2000'0114     0x0  <internal module>
+    DATA_RAM_end_section  uninit   0x2000'0114     0x0  <internal module>
+                                 - 0x2000'0114    0x20
+
+"STACK_STACK":                                   0x400
+  STACK_block                      0x2000'3c00   0x400  <Block>
+    STACK_start_section   uninit   0x2000'3c00     0x0  <internal module>
+    STACK_region_start_section
+                          uninit   0x2000'3c00     0x0  <internal module>
+    STACK_empty_block              0x2000'3c00   0x400  <Block>
+      STACK_empty_block   uninit   0x2000'3c00   0x400  <Block tail>
+    STACK_region_end_section
+                          uninit   0x2000'4000     0x0  <internal module>
+    STACK_end_section     uninit   0x2000'4000     0x0  <internal module>
+                                 - 0x2000'4000   0x400
+
+Unused ranges:
+
+         From           To      Size
+         ----           --      ----
+       0x1bb0     0x1'ffff  0x1'e450
+  0x2000'00f3  0x2000'00f3       0x1
+  0x2000'0114  0x2000'3bff    0x3aec
+
+
+
+*******************************************************************************
+*** MODULE SUMMARY
+***
+
+    Module                 ro code  ro data  rw data
+    ------                 -------  -------  -------
+command line/config:
+    <internal module>
+    ------------------------------------------------
+    Total:
+
+D:\project\YTM32B1LE15H0MFMR\ActuatorTool\EWARM\FLASH\Obj\app: [1]
+    main.o                     836        8       11
+    ------------------------------------------------
+    Total:                     836        8       11
+
+D:\project\YTM32B1LE15H0MFMR\ActuatorTool\EWARM\FLASH\Obj\board: [2]
+    RamInit0.o                 104
+    RamInit1.o                 320       44
+    RamInit2.o                   2
+    clock_config.o                       76       32
+    interrupt_config.o          26
+    lptmr_config.o                       16
+    pin_mux.o                           224
+    startup.o                   80
+    vector.o                   192
+    vector_table_copy.o        344        4
+    ------------------------------------------------
+    Total:                   1'068      364       32
+
+D:\project\YTM32B1LE15H0MFMR\ActuatorTool\EWARM\FLASH\Obj\platform\devices\YTM32B1LE1\startup: [3]
+    system_YTM32B1LE1.o        104        4        4
+    ------------------------------------------------
+    Total:                     104        4        4
+
+D:\project\YTM32B1LE15H0MFMR\ActuatorTool\EWARM\FLASH\Obj\platform\drivers\src\clock\YTM32B1Lx: [4]
+    clock_YTM32B1Lx.o        2'214       80       20
+    ------------------------------------------------
+    Total:                   2'214       80       20
+
+D:\project\YTM32B1LE15H0MFMR\ActuatorTool\EWARM\FLASH\Obj\platform\drivers\src\interrupt: [5]
+    interrupt_manager.o        244                 8
+    ------------------------------------------------
+    Total:                     244                 8
+
+D:\project\YTM32B1LE15H0MFMR\ActuatorTool\EWARM\FLASH\Obj\platform\drivers\src\lptmr: [6]
+    lptmr_driver.o           1'128        4        4
+    lptmr_hw_access.o           24
+    ------------------------------------------------
+    Total:                   1'152        4        4
+
+D:\project\YTM32B1LE15H0MFMR\ActuatorTool\EWARM\FLASH\Obj\platform\drivers\src\pins: [7]
+    pins_driver.o              120
+    pins_port_hw_access.o      472
+    ------------------------------------------------
+    Total:                     592
+
+D:\project\YTM32B1LE15H0MFMR\ActuatorTool\EWARM\FLASH\Obj\rtos\osif: [8]
+    osif_baremetal.o            24                 4
+    ------------------------------------------------
+    Total:                      24                 4
+
+rt6M_tl.a: [9]
+    I32DivModFast.o            174
+    I64DivMod.o                124
+    I64DivZer.o                  2
+    I64Mul.o                    50
+    I64Shl.o                    34
+    IntDivZer.o                  2
+    ------------------------------------------------
+    Total:                     386
+
+    Gaps                         8
+    Linker created                             1'216
+----------------------------------------------------
+    Grand Total:             6'628      460    1'299
+
+
+*******************************************************************************
+*** ENTRY LIST
+***
+
+Entry                       Address   Size  Type      Object
+-----                       -------   ----  ----      ------
+ACMP0_IRQHandler             0x1b79    0x8  Code  Wk  vector_table_copy.o [2]
+ADC0_IRQHandler              0x1b71    0x8  Code  Wk  vector_table_copy.o [2]
+ARM.exidx_region_end         0x1b90         Data  Gb  <internal module>
+ARM.exidx_region_start       0x1b90         Data  Gb  <internal module>
+ARM_block$$Base              0x1b90          --   Gb  - Linker created -
+ARM_block$$Limit             0x1b90          --   Gb  - Linker created -
+ARM_end                      0x1b90         Data  Gb  <internal module>
+ARM_start                    0x1b90         Data  Gb  <internal module>
+BSS_block$$Base         0x2000'00c0          --   Gb  - Linker created -
+BSS_block$$Limit        0x2000'00f3          --   Gb  - Linker created -
+BSS_end                 0x2000'00f3         Data  Gb  <internal module>
+BSS_start               0x2000'00c0         Data  Gb  <internal module>
+Board_Init                   0x14f9   0x36  Code  Lc  main.o [1]
+Buzzer_BeepMs                0x13c5   0x10  Code  Lc  main.o [1]
+Buzzer_Stop                  0x13a7   0x1e  Code  Lc  main.o [1]
+CAN0_ORed_0_15_MB_IRQHandler
+                             0x1af1    0x8  Code  Wk  vector_table_copy.o [2]
+CAN0_ORed_16_31_MB_IRQHandler
+                             0x1b21    0x8  Code  Wk  vector_table_copy.o [2]
+CAN0_ORed_Err_Wakeup_IRQHandler
+                             0x1ae9    0x8  Code  Wk  vector_table_copy.o [2]
+CLOCK_DRV_GetFreq             0x873  0x12c  Code  Gb  clock_YTM32B1Lx.o [4]
+CLOCK_DRV_Init                0x4a9   0x22  Code  Gb  clock_YTM32B1Lx.o [4]
+CLOCK_GetIpcCtrlReg           0x7e9   0x10  Code  Lc  clock_YTM32B1Lx.o [4]
+CLOCK_SCU_WaitDividerStable
+                              0x741   0x24  Code  Lc  clock_YTM32B1Lx.o [4]
+CLOCK_SCU_WaitFIRCValid
+                              0x765   0x24  Code  Lc  clock_YTM32B1Lx.o [4]
+CLOCK_SYS_ConfigureSystemClock
+                              0x707   0x3a  Code  Lc  clock_YTM32B1Lx.o [4]
+CLOCK_SYS_DisableCmu          0x4cb    0xe  Code  Lc  clock_YTM32B1Lx.o [4]
+CLOCK_SYS_GetFreq             0xb01    0xa  Code  Gb  clock_YTM32B1Lx.o [4]
+CLOCK_SYS_Init                0x99f   0x14  Code  Gb  clock_YTM32B1Lx.o [4]
+CLOCK_SYS_SetCmuChannelConfiguration
+                              0x6c9   0x3e  Code  Lc  clock_YTM32B1Lx.o [4]
+CLOCK_SYS_SetConfiguration
+                              0xb0b    0x8  Code  Gb  clock_YTM32B1Lx.o [4]
+CLOCK_SYS_SetDefaultCmuChannelConfiguration
+                              0x65d   0x64  Code  Lc  clock_YTM32B1Lx.o [4]
+CLOCK_SYS_SetIpcConfiguration
+                              0x825   0x4e  Code  Lc  clock_YTM32B1Lx.o [4]
+CLOCK_SYS_SetScuConfiguration
+                              0x4e5  0x178  Code  Lc  clock_YTM32B1Lx.o [4]
+CLOCK_SYS_UpdateConfiguration
+                              0x9d9  0x116  Code  Gb  clock_YTM32B1Lx.o [4]
+CLOCK_SYS_WaitFXOSCValid
+                              0x789   0x60  Code  Gb  clock_YTM32B1Lx.o [4]
+CMU_SetChCmpHigh              0x491    0xc  Code  Lc  clock_YTM32B1Lx.o [4]
+CMU_SetChCmpLow               0x49d    0xc  Code  Lc  clock_YTM32B1Lx.o [4]
+CMU_SetChEnable               0x44d   0x1e  Code  Lc  clock_YTM32B1Lx.o [4]
+CMU_SetChResetEnable          0x46b   0x26  Code  Lc  clock_YTM32B1Lx.o [4]
+CODE_RAM_block$$Base    0x2000'00f4          --   Gb  - Linker created -
+CODE_RAM_block$$Limit   0x2000'00f4          --   Gb  - Linker created -
+CODE_RAM_end            0x2000'00f4         Data  Gb  <internal module>
+CODE_RAM_ram_end        0x2000'00f4         Data  Gb  <internal module>
+CODE_RAM_ram_start      0x2000'00f4         Data  Gb  <internal module>
+CODE_RAM_rom_block$$Base
+                             0x1b90          --   Gb  - Linker created -
+CODE_RAM_rom_block$$Limit
+                             0x1b90          --   Gb  - Linker created -
+CODE_RAM_rom_end             0x1b90         Data  Gb  <internal module>
+CODE_RAM_rom_start           0x1b90         Data  Gb  <internal module>
+CODE_RAM_start          0x2000'00f4         Data  Gb  <internal module>
+CopyLayout                    0x23c   0x20  Data  Gb  RamInit1.o [2]
+DATA_RAM_block$$Base    0x2000'00f4          --   Gb  - Linker created -
+DATA_RAM_block$$Limit   0x2000'0114          --   Gb  - Linker created -
+DATA_RAM_end            0x2000'0114         Data  Gb  <internal module>
+DATA_RAM_ram_end        0x2000'0114         Data  Gb  <internal module>
+DATA_RAM_ram_start      0x2000'00f4         Data  Gb  <internal module>
+DATA_RAM_rom_block$$Base
+                             0x1b90          --   Gb  - Linker created -
+DATA_RAM_rom_block$$Limit
+                             0x1bb0          --   Gb  - Linker created -
+DATA_RAM_rom_end             0x1bb0         Data  Gb  <internal module>
+DATA_RAM_rom_start           0x1b90         Data  Gb  <internal module>
+DATA_RAM_start          0x2000'00f4         Data  Gb  <internal module>
+DMA0_IRQHandler              0x1aa1    0x8  Code  Wk  vector_table_copy.o [2]
+DMA1_IRQHandler              0x1aa9    0x8  Code  Wk  vector_table_copy.o [2]
+DMA2_IRQHandler              0x1ab1    0x8  Code  Wk  vector_table_copy.o [2]
+DMA3_IRQHandler              0x1ab9    0x8  Code  Wk  vector_table_copy.o [2]
+DMA_Error_IRQHandler         0x1ac1    0x8  Code  Wk  vector_table_copy.o [2]
+DefaultISR                   0x1a79    0x8  Code  Gb  vector_table_copy.o [2]
+Delay_Ms                     0x128f   0x16  Code  Lc  main.o [1]
+EFM_IRQHandler               0x1b29    0x8  Code  Wk  vector_table_copy.o [2]
+EMU0_IRQHandler              0x1ac9    0x8  Code  Wk  vector_table_copy.o [2]
+GPIOA_IRQHandler             0x1ae1    0x8  Code  Wk  vector_table_copy.o [2]
+GPIOB_IRQHandler             0x1b11    0x8  Code  Wk  vector_table_copy.o [2]
+GPIOC_IRQHandler             0x1b19    0x8  Code  Wk  vector_table_copy.o [2]
+GPIOD_IRQHandler             0x1b31    0x8  Code  Wk  vector_table_copy.o [2]
+GPIOE_IRQHandler             0x1b51    0x8  Code  Wk  vector_table_copy.o [2]
+HardFault_Handler            0x1a89    0x8  Code  Wk  vector_table_copy.o [2]
+I2C0_IRQHandler              0x1b59    0x8  Code  Wk  vector_table_copy.o [2]
+INT_SYS_ConfigInit           0x1635   0x1a  Code  Gb  interrupt_config.o [2]
+INT_SYS_DisableIRQGlobal
+                              0xc77   0x1c  Code  Gb  interrupt_manager.o [5]
+INT_SYS_EnableIRQ             0xc4b    0xa  Code  Gb  interrupt_manager.o [5]
+INT_SYS_EnableIRQGlobal
+                              0xc55   0x22  Code  Gb  interrupt_manager.o [5]
+INT_SYS_SetPriority           0xca9    0xc  Code  Gb  interrupt_manager.o [5]
+IPC_SetClockMode              0x299   0x1c  Code  Lc  clock_YTM32B1Lx.o [4]
+IPC_SetPeripheralClockControl
+                              0x26d   0x2c  Code  Lc  clock_YTM32B1Lx.o [4]
+IVT_RAM_block$$Base     0x2000'0000          --   Gb  - Linker created -
+IVT_RAM_block$$Limit    0x2000'00c0          --   Gb  - Linker created -
+IVT_RAM_empty_block$$Base
+                        0x2000'0000          --   Gb  - Linker created -
+IVT_RAM_empty_block$$Limit
+                        0x2000'00c0          --   Gb  - Linker created -
+IVT_RAM_end             0x2000'00c0         Data  Gb  <internal module>
+IVT_RAM_memory_end {Abs}
+                        0x2000'00bf         Data  Gb  <internal module>
+IVT_RAM_memory_start {Abs}
+                        0x2000'0000         Data  Gb  <internal module>
+IVT_RAM_region_end      0x2000'00c0         Data  Gb  <internal module>
+IVT_RAM_region_start    0x2000'0000         Data  Gb  <internal module>
+IVT_RAM_start           0x2000'0000         Data  Gb  <internal module>
+IVT_block$$Base                 0x0          --   Gb  - Linker created -
+IVT_block$$Limit               0xc0          --   Gb  - Linker created -
+IVT_end                        0xc0         Data  Gb  <internal module>
+IVT_memory_end {Abs}           0xbf         Data  Gb  <internal module>
+IVT_memory_start {Abs}          0x0         Data  Gb  <internal module>
+IVT_start                       0x0         Data  Gb  <internal module>
+IsPOR                        0x18a9   0x16  Code  Lc  RamInit1.o [2]
+Key_Pressed                  0x12a5   0x3a  Code  Lc  main.o [1]
+LPTMR_Config                  0x140   0x10  Data  Gb  lptmr_config.o [2]
+Led_Set                      0x1373   0x34  Code  Lc  main.o [1]
+MPWM0_Ch0_Ch7_IRQHandler
+                             0x1ad9    0x8  Code  Wk  vector_table_copy.o [2]
+MPWM0_Ovf_IRQHandler         0x1ad1    0x8  Code  Wk  vector_table_copy.o [2]
+Motor_ReadFeedback           0x12df   0x50  Code  Lc  main.o [1]
+Motor_SendCmd                0x132f   0x44  Code  Lc  main.o [1]
+NMI_Handler                  0x1a81    0x8  Code  Wk  vector_table_copy.o [2]
+PCU_CMU_IRQHandler           0x1b41    0x8  Code  Wk  vector_table_copy.o [2]
+PINS_ConfigDigitalFilter
+                             0x1681   0x26  Code  Lc  pins_port_hw_access.o [7]
+PINS_DRV_Init                0x158b   0x1e  Code  Gb  pins_driver.o [7]
+PINS_DRV_ReadPin             0x15b3   0x1a  Code  Gb  pins_driver.o [7]
+PINS_DRV_WritePin            0x15a9    0xa  Code  Gb  pins_driver.o [7]
+PINS_GPIO_ClearPins          0x1559    0x4  Code  Lc  pins_driver.o [7]
+PINS_GPIO_ClearPins          0x1655    0x4  Code  Lc  pins_port_hw_access.o [7]
+PINS_GPIO_ReadPins           0x1585    0x6  Code  Lc  pins_driver.o [7]
+PINS_GPIO_SetPins            0x1555    0x4  Code  Lc  pins_driver.o [7]
+PINS_GPIO_SetPins            0x1651    0x4  Code  Lc  pins_port_hw_access.o [7]
+PINS_GPIO_WritePin           0x155d   0x28  Code  Lc  pins_driver.o [7]
+PINS_GPIO_WritePin           0x1659   0x28  Code  Lc  pins_port_hw_access.o [7]
+PINS_Init                    0x16a7  0x174  Code  Gb  pins_port_hw_access.o [7]
+PendSV_Handler               0x1a99    0x8  Code  Wk  vector_table_copy.o [2]
+RAM_memory_end {Abs}    0x2000'3bff         Data  Gb  <internal module>
+RAM_memory_start {Abs}  0x2000'00c0         Data  Gb  <internal module>
+RamInit0                     0x1841         Code  Wk  RamInit0.o [2]
+RamInit1                     0x18bf  0x11c  Code  Gb  RamInit1.o [2]
+RamInit2                      0xcb7    0x2  Code  Wk  RamInit2.o [2]
+Reset_Handler                0x19e9         Code  Wk  startup.o [2]
+SCU_EnableFirc                0x3e1   0x20  Code  Lc  clock_YTM32B1Lx.o [4]
+SCU_EnableFxosc               0x329   0x20  Code  Lc  clock_YTM32B1Lx.o [4]
+SCU_FircDeepSleepEnable
+                              0x401   0x20  Code  Lc  clock_YTM32B1Lx.o [4]
+SCU_GetDividerStable          0x439   0x14  Code  Lc  clock_YTM32B1Lx.o [4]
+SCU_GetFIRCValid              0x421    0xc  Code  Lc  clock_YTM32B1Lx.o [4]
+SCU_GetFXOSCValid             0x42d    0xc  Code  Lc  clock_YTM32B1Lx.o [4]
+SCU_GetFastBusClkDiv          0x2eb    0xa  Code  Lc  clock_YTM32B1Lx.o [4]
+SCU_GetSlowBusClkDiv          0x307    0x8  Code  Lc  clock_YTM32B1Lx.o [4]
+SCU_GetSysClkDiv              0x2cb    0xa  Code  Lc  clock_YTM32B1Lx.o [4]
+SCU_GetSysClkSrc              0x321    0x8  Code  Lc  clock_YTM32B1Lx.o [4]
+SCU_SetFastBusClkDiv          0x2d5   0x16  Code  Lc  clock_YTM32B1Lx.o [4]
+SCU_SetFxoscALC               0x37f   0x22  Code  Lc  clock_YTM32B1Lx.o [4]
+SCU_SetFxoscBypassMode        0x349   0x20  Code  Lc  clock_YTM32B1Lx.o [4]
+SCU_SetFxoscGain              0x369   0x16  Code  Lc  clock_YTM32B1Lx.o [4]
+SCU_SetSlowBusClkDiv          0x2f5   0x12  Code  Lc  clock_YTM32B1Lx.o [4]
+SCU_SetSysClkDiv              0x2b5   0x16  Code  Lc  clock_YTM32B1Lx.o [4]
+SCU_SetSysClkSrc              0x30f   0x12  Code  Lc  clock_YTM32B1Lx.o [4]
+SCU_SircDeepSleepEnable
+                              0x3a1   0x20  Code  Lc  clock_YTM32B1Lx.o [4]
+SCU_SircStandbyEnable         0x3c1   0x20  Code  Lc  clock_YTM32B1Lx.o [4]
+SPI0_IRQHandler              0x1b61    0x8  Code  Wk  vector_table_copy.o [2]
+SPI1_IRQHandler              0x1b69    0x8  Code  Wk  vector_table_copy.o [2]
+STACK_block$$Base       0x2000'3c00          --   Gb  - Linker created -
+STACK_block$$Limit      0x2000'4000          --   Gb  - Linker created -
+STACK_empty_block$$Base
+                        0x2000'3c00          --   Gb  - Linker created -
+STACK_empty_block$$Limit
+                        0x2000'4000          --   Gb  - Linker created -
+STACK_end               0x2000'4000         Data  Gb  <internal module>
+STACK_memory_end {Abs}  0x2000'3fff         Data  Gb  <internal module>
+STACK_memory_start {Abs}
+                        0x2000'3c00         Data  Gb  <internal module>
+STACK_region_end        0x2000'4000         Data  Gb  <internal module>
+STACK_region_start      0x2000'3c00         Data  Gb  <internal module>
+STACK_start             0x2000'3c00         Data  Gb  <internal module>
+SVC_Handler                  0x1a91    0x8  Code  Wk  vector_table_copy.o [2]
+SysTick_Handler              0x1833    0x8  Code  Gb  osif_baremetal.o [8]
+SystemCoreClock         0x2000'0110    0x4  Data  Gb  system_YTM32B1LE1.o [3]
+SystemInit                   0x15e1   0x2a  Code  Gb  system_YTM32B1LE1.o [3]
+SystemSoftwareReset          0x160b    0x8  Code  Gb  system_YTM32B1LE1.o [3]
+TEXT_block$$Base               0xc0          --   Gb  - Linker created -
+TEXT_block$$Limit            0x1b90          --   Gb  - Linker created -
+TEXT_end                     0x1b90         Data  Gb  <internal module>
+TEXT_memory_end {Abs}      0x1'ffff         Data  Gb  <internal module>
+TEXT_memory_start {Abs}
+                               0xc0         Data  Gb  <internal module>
+TEXT_start                     0xc0         Data  Gb  <internal module>
+Test_Run                     0x13d5   0xc4  Code  Lc  main.o [1]
+Tick_Get                     0x1289    0x6  Code  Lc  main.o [1]
+UART0_IRQHandler             0x1b89    0x8  Code  Wk  vector_table_copy.o [2]
+UART1_IRQHandler             0x1b81    0x8  Code  Wk  vector_table_copy.o [2]
+VectorTableCopy              0x1a39   0x30  Code  Gb  vector_table_copy.o [2]
+WDG0_IRQHandler              0x1b49    0x8  Code  Wk  vector_table_copy.o [2]
+ZeroLayout                    0x25c    0xc  Data  Gb  RamInit1.o [2]
+__NVIC_EnableIRQ              0xbc1   0x18  Code  Lc  interrupt_manager.o [5]
+__NVIC_SetPriority            0xbd9   0x72  Code  Lc  interrupt_manager.o [5]
+__NVIC_SystemReset           0x15cd   0x14  Code  Lc  system_YTM32B1LE1.o [3]
+__aeabi_idiv0                 0xcb5         Code  Gb  IntDivZer.o [9]
+__aeabi_ldiv0                0x120d         Code  Gb  I64DivZer.o [9]
+__aeabi_llsl                 0x11d1         Code  Gb  I64Shl.o [9]
+__aeabi_lmul                 0x1121         Code  Gb  I64Mul.o [9]
+__aeabi_uidiv                 0xb13         Code  Gb  I32DivModFast.o [9]
+__aeabi_uidivmod              0xb13         Code  Gb  I32DivModFast.o [9]
+__aeabi_uldivmod             0x1153         Code  Gb  I64DivMod.o [9]
+bss$$Base               0x2000'00c0          --   Gb  - Linker created -
+bss$$Limit              0x2000'00f3          --   Gb  - Linker created -
+bss_region_end          0x2000'00f3         Data  Gb  <internal module>
+bss_region_start        0x2000'00c0         Data  Gb  <internal module>
+clockNameMappings              0xf0   0x50  Data  Gb  clock_YTM32B1Lx.o [4]
+clock_config0ClockManager
+                        0x2000'00fc   0x10  Data  Gb  clock_config.o [2]
+clock_config0CmuConfig         0xe4    0xc  Data  Gb  clock_config.o [2]
+clock_config0PeripheralClockConfig
+                        0x2000'00f4    0x8  Data  Gb  clock_config.o [2]
+clock_config0ScuConfig         0xc0   0x24  Data  Gb  clock_config.o [2]
+code_ram_region_end     0x2000'00f4         Data  Gb  <internal module>
+code_ram_region_start   0x2000'00f4         Data  Gb  <internal module>
+data$$Base              0x2000'00f4          --   Gb  - Linker created -
+data$$Limit             0x2000'0114          --   Gb  - Linker created -
+data_region_end         0x2000'0114         Data  Gb  <internal module>
+data_region_start       0x2000'00f4         Data  Gb  <internal module>
+data_rom$$Base               0x1b90          --   Gb  - Linker created -
+data_rom$$Limit              0x1bb0          --   Gb  - Linker created -
+eTMR0_CH_0_7_IRQHandler
+                             0x1af9    0x8  Code  Wk  vector_table_copy.o [2]
+eTMR0_Fault_IRQHandler       0x1b01    0x8  Code  Wk  vector_table_copy.o [2]
+eTMR0_Ovf_IRQHandler         0x1b09    0x8  Code  Wk  vector_table_copy.o [2]
+g_clockManCallbacksArr  0x2000'00c0    0x4  Data  Gb  clock_config.o [2]
+g_clockManConfigsArr    0x2000'010c    0x4  Data  Gb  clock_config.o [2]
+g_clockState            0x2000'00c4   0x10  Data  Lc  clock_YTM32B1Lx.o [4]
+g_fxoscClkFreq          0x2000'00d4    0x4  Data  Lc  clock_YTM32B1Lx.o [4]
+g_interruptDisableCount
+                        0x2000'00d8    0x4  Data  Lc  interrupt_manager.o [5]
+g_interruptPrimask      0x2000'00dc    0x4  Data  Lc  interrupt_manager.o [5]
+g_lptmrBase                   0x150    0x4  Data  Lc  lptmr_driver.o [6]
+g_pin_mux_InitConfigArr0
+                              0x15c   0xe0  Data  Gb  pin_mux.o [2]
+i_region_end                   0xc0         Data  Gb  <internal module>
+i_region_start                 0xc0         Data  Gb  <internal module>
+isr_vector$$Base                0x0          --   Gb  - Linker created -
+isr_vector$$Limit              0xc0          --   Gb  - Linker created -
+isr_vector_region_end          0xc0         Data  Gb  <internal module>
+isr_vector_region_start
+                                0x0         Data  Gb  <internal module>
+lpTMR0_IRQHandler            0x1211   0x78  Code  Gb  main.o [1]
+lpTMR_ClearCompareFlag        0xd0b    0xa  Code  Lc  lptmr_driver.o [6]
+lpTMR_DRV_ClearCompareFlag
+                             0x10e9    0xe  Code  Gb  lptmr_driver.o [6]
+lpTMR_DRV_GetCompareFlag
+                             0x10bd   0x2c  Code  Gb  lptmr_driver.o [6]
+lpTMR_DRV_Init                0xf49   0x1c  Code  Gb  lptmr_driver.o [6]
+lpTMR_DRV_SetCompareValueByCount
+                             0x106d   0x4a  Code  Gb  lptmr_driver.o [6]
+lpTMR_DRV_SetConfig           0xf65   0xfc  Code  Gb  lptmr_driver.o [6]
+lpTMR_DRV_SetInterrupt       0x10f7   0x10  Code  Gb  lptmr_driver.o [6]
+lpTMR_DRV_StartCounter       0x1107    0xe  Code  Gb  lptmr_driver.o [6]
+lpTMR_Enable                  0xd97    0xe  Code  Lc  lptmr_driver.o [6]
+lpTMR_GetCompareFlag          0xcf9   0x12  Code  Lc  lptmr_driver.o [6]
+lpTMR_GetCompareValue         0xdeb    0x8  Code  Lc  lptmr_driver.o [6]
+lpTMR_GetCounterValue         0xe01    0xa  Code  Lc  lptmr_driver.o [6]
+lpTMR_GetEnable               0xd85   0x12  Code  Lc  lptmr_driver.o [6]
+lpTMR_GetFreeRunning          0xd3d   0x14  Code  Lc  lptmr_driver.o [6]
+lpTMR_Init                   0x11f3   0x18  Code  Gb  lptmr_hw_access.o [6]
+lpTMR_SetBypass               0xdcb   0x20  Code  Lc  lptmr_driver.o [6]
+lpTMR_SetClockSource          0xdb9   0x12  Code  Lc  lptmr_driver.o [6]
+lpTMR_SetCompareValue         0xdf3    0xe  Code  Lc  lptmr_driver.o [6]
+lpTMR_SetDmaRequest           0xcb9   0x20  Code  Lc  lptmr_driver.o [6]
+lpTMR_SetFreeRunning          0xd51   0x20  Code  Lc  lptmr_driver.o [6]
+lpTMR_SetInterrupt            0xcd9   0x20  Code  Lc  lptmr_driver.o [6]
+lpTMR_SetPinPolarity          0xd29   0x14  Code  Lc  lptmr_driver.o [6]
+lpTMR_SetPinSelect            0xd15   0x14  Code  Lc  lptmr_driver.o [6]
+lpTMR_SetPrescaler            0xda5   0x14  Code  Lc  lptmr_driver.o [6]
+lpTMR_SetWorkMode             0xd71   0x14  Code  Lc  lptmr_driver.o [6]
+lptmr_ChooseClkConfig         0xe8b   0x6a  Code  Lc  lptmr_driver.o [6]
+lptmr_GetCounterValueSafe
+                              0xef5   0x54  Code  Lc  lptmr_driver.o [6]
+lptmr_compute_nticks          0xe2f   0x28  Code  Lc  lptmr_driver.o [6]
+lptmr_us2nn                   0xe0b   0x24  Code  Lc  lptmr_driver.o [6]
+main                         0x149d   0x48  Code  Gb  main.o [1]
+nticks2compare_ticks          0xe57   0x34  Code  Lc  lptmr_driver.o [6]
+osif_Tick                    0x1829    0xa  Code  Lc  osif_baremetal.o [8]
+pTMR0_IRQHandler             0x1b39    0x8  Code  Wk  vector_table_copy.o [2]
+rodata$$Base                   0xc0          --   Gb  - Linker created -
+rodata$$Limit                 0x26c          --   Gb  - Linker created -
+rodata_region_end             0x26c         Data  Gb  <internal module>
+rodata_region_start            0xc0         Data  Gb  <internal module>
+s_buzzerEn              0x2000'00f1    0x1  Data  Lc  main.o [1]
+s_buzzerLevel           0x2000'00f2    0x1  Data  Lc  main.o [1]
+s_buzzerTimerMs         0x2000'00e8    0x4  Data  Lc  main.o [1]
+s_lptmrClkFreq          0x2000'00e0    0x4  Data  Lc  lptmr_driver.o [6]
+s_osif_tick_cnt         0x2000'00ec    0x4  Data  Lc  osif_baremetal.o [8]
+s_subTick               0x2000'00f0    0x1  Data  Lc  main.o [1]
+s_testSeq                     0x154    0x8  Data  Lc  main.o [1]
+s_tickMs                0x2000'00e4    0x4  Data  Lc  main.o [1]
+s_vectors                     0x268    0x4  Data  Lc  vector_table_copy.o [2]
+text$$Base                    0x26c          --   Gb  - Linker created -
+text$$Limit                  0x1b90          --   Gb  - Linker created -
+text_region_end              0x1b90         Data  Gb  <internal module>
+text_region_start             0x26c         Data  Gb  <internal module>
+
+
+[1] = D:\project\YTM32B1LE15H0MFMR\ActuatorTool\EWARM\FLASH\Obj\app
+[2] = D:\project\YTM32B1LE15H0MFMR\ActuatorTool\EWARM\FLASH\Obj\board
+[3] = D:\project\YTM32B1LE15H0MFMR\ActuatorTool\EWARM\FLASH\Obj\platform\devices\YTM32B1LE1\startup
+[4] = D:\project\YTM32B1LE15H0MFMR\ActuatorTool\EWARM\FLASH\Obj\platform\drivers\src\clock\YTM32B1Lx
+[5] = D:\project\YTM32B1LE15H0MFMR\ActuatorTool\EWARM\FLASH\Obj\platform\drivers\src\interrupt
+[6] = D:\project\YTM32B1LE15H0MFMR\ActuatorTool\EWARM\FLASH\Obj\platform\drivers\src\lptmr
+[7] = D:\project\YTM32B1LE15H0MFMR\ActuatorTool\EWARM\FLASH\Obj\platform\drivers\src\pins
+[8] = D:\project\YTM32B1LE15H0MFMR\ActuatorTool\EWARM\FLASH\Obj\rtos\osif
+[9] = rt6M_tl.a
+
+  6'628 bytes of readonly  code memory
+    460 bytes of readonly  data memory
+  1'299 bytes of readwrite data memory
+
+Errors: none
+Warnings: none
